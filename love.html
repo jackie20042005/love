@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magical Heartbeat Love Letter 💌</title>
+<style>
+    body {
+        font-family: 'Georgia', serif;
+        margin: 0;
+        overflow: hidden;
+        color: #800020;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        position: relative;
+        height: 100vh;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        animation: pulseBG 3s infinite;
+    }
+
+    @keyframes pulseBG {
+        0%, 100% { background-size: 100% 100%; }
+        50% { background-size: 105% 105%; }
+    }
+
+    .letter {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        max-width: 550px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        animation: fadeIn 2s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0; transform: translateY(20px);}
+        to {opacity:1; transform: translateY(0);}
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+    }
+
+    p {
+        line-height: 1.6;
+        font-size: 1.1rem;
+        margin: 10px 0;
+        opacity: 0;
+        animation: fadeMsg 1s forwards;
+        white-space: pre-wrap;
+        text-align: left;
+    }
+
+    @keyframes fadeMsg {
+        to {opacity: 1;}
+    }
+
+    .messages {
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    .hearts, .cursor-heart {
+        position: absolute;
+        pointer-events: none;
+        font-size: 1.5rem;
+        opacity: 1;
+    }
+
+    .explosion-heart {
+        position: absolute;
+        font-size: 15px;
+        pointer-events: none;
+        opacity: 1;
+        animation: explode 1s forwards;
+    }
+
+    @keyframes explode {
+        0% { transform: translate(0,0) scale(1); opacity:1; }
+        100% { transform: translate(var(--x), var(--y)) scale(2); opacity:0; }
+    }
+</style>
+</head>
+<body>
+<div class="letter">
+    <h1>To My Love 💕</h1>
+    <p id="message">
+I just want you to know how much you mean to me. Every time I think of you, my heart feels warmer, my worries fade, and the world seems a little brighter. Your laughter is my favorite melody, and your smile is the most beautiful sight I’ve ever known. I love the way you make even ordinary moments feel special, the way your presence makes everything better, and the way you make me feel like I truly belong. I hope you always know that no matter where life takes us, you will always have a special place in my heart. You’re not just someone I care about—you’re my joy, my peace, and my greatest happiness. I love you more than words can ever truly express, and I can’t wait to make countless memories with you, to hold your hand through every challenge, and to celebrate every little victory together. You’re my everything, my love, my forever. 💖
+    </p>
+    <div class="messages" id="messages"></div>
+    <p class="signature">With all my love,<br>💌 Your Cute Husband</p>
+</div>
+
+<script>
+const messages = [
+    "I just want you to know how much you mean to me. Every time I think of you, my heart feels warmer, my worries fade, and the world seems a little brighter. Your laughter is my favorite melody, and your smile is the most beautiful sight I’ve ever known. I love the way you make even ordinary moments feel special, the way your presence makes everything better, and the way you make me feel like I truly belong. I hope you always know that no matter where life takes us, you will always have a special place in my heart. You’re not just someone I care about—you’re my joy, my peace, and my greatest happiness. I love you more than words can ever truly express, and I can’t wait to make countless memories with you, to hold your hand through every challenge, and to celebrate every little victory together. You’re my everything, my love, my forever. 💖",
+    "Every moment with you is a treasure.",
+    "Your love is my favorite adventure.",
+    "You are my sunshine on a rainy day.",
+    "My heart is yours forever.",
+    "Loving you is my happiest habit.",
+    "You make ordinary days extraordinary.",
+    "You are the sweetest part of my life."
+];
+
+// Random color generator
+function randomColor() {
+    const colors = ['#ff4d6d','#ff6f91','#ff9a9e','#f9c5d1','#ffb3c6','#ff1e56'];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// Create floating heart
+function createHeart(x, y, size=15) {
+    const heart = document.createElement('div');
+    heart.classList.add('hearts');
+    heart.style.left = x + 'px';
+    heart.style.top = y + 'px';
+    heart.style.fontSize = (size + Math.random() * 20) + 'px';
+    heart.style.color = randomColor();
+    heart.textContent = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+
+// Heart explosion effect
+function heartExplosion(x, y) {
+    for(let i=0; i<20; i++){
+        const heart = document.createElement('div');
+        heart.classList.add('explosion-heart');
+        heart.textContent = '💖';
+        heart.style.color = randomColor();
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.setProperty('--x', (Math.random()*200-100)+'px');
+        heart.style.setProperty('--y', (Math.random()*-200)+'px');
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+// Follow mouse with small hearts
+document.addEventListener('mousemove', (e)=>{
+    createHeart(e.clientX, e.clientY, 10);
+});
+
+// Click to explode hearts and add random message
+document.body.addEventListener('click', (e)=>{
+    heartExplosion(e.clientX, e.clientY);
+    const messagesDiv = document.getElementById('messages');
+    const msg = messages[Math.floor(Math.random() * messages.length)];
+    const newMsg = document.createElement('p');
+    newMsg.textContent = msg;
+    messagesDiv.appendChild(newMsg);
+});
+
+// Automatic floating hearts
+setInterval(() => {
+    createHeart(Math.random()*window.innerWidth, window.innerHeight);
+}, 800);
+</script>
+</body>
+</html>
